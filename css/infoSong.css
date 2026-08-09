@@ -1,0 +1,29 @@
+body {
+    background-image: linear-gradient(rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.1)), url('https://wallpapercave.com/wp/wp9834295.png'); 
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+.card {
+    min-width: 300px;
+    max-width: 1050px;
+}
+
+.container {
+    display: flex;
+    align-items: center;
+    min-height: 100vh; /* Imposta l'altezza minima del contenitore a 100% della viewport height */
+}
+
+.player-container {
+    text-align: center;
+}
+
+progress {
+    width: 100%;
+}
+
+
+

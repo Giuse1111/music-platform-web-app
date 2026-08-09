@@ -1,0 +1,61 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500&display=swap');
+
+body{
+    font-family: 'Poppins', sans-serif;
+    background-image: url('https://images2.alphacoders.com/109/1093981.jpg');
+    background-size: cover; /* Imposta la dimensione dell'immagine a copertura */
+    background-position: center; /* Imposta la posizione dell'immagine al centro */
+}
+
+
+
+/*------------ Login container ------------*/
+.box-area{
+    width: 930px;
+    margin: 20px;
+}
+
+
+
+/*------------ Right box ------------*/
+.right-box{
+    padding: 40px 30px 40px 40px;
+}
+
+
+
+/*------------ Custom Placeholder ------------*/
+::placeholder{
+    font-size: 16px;
+}
+
+
+
+.rounded-4{
+    border-radius: 20px;
+}
+
+
+
+.rounded-5{
+    border-radius: 30px;
+}
+
+
+.disabled {
+    pointer-events: none; /* Impedisce l'interazione con il link */
+    text-decoration: none; /* Rimuove sottolineatura (se presente) */
+}
+
+
+
+/*------------ For small screens------------*/
+@media only screen and (max-width: 768px){
+    .box-area{
+        margin: 10 20px;
+     }
+     .right-box{
+        padding: 20px;
+        width: 100%;
+     }
+}

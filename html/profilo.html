@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+    
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profilo</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-4bw+/aepP/YC94hEpVNVgiZdgIC5+VKNBQNGCHeKRQN+PtmoHDEXuppvnDJzQIu9" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+    <style>
+        body {
+            background: url('https://th.bing.com/th/id/R.9675411be4128588a8d563d708026f5a?rik=YdgTnsMh%2fYw45A&riu=http%3a%2f%2fimmagini.4ever.eu%2fdata%2fdownload%2fastratti%2fsfondo-nero-196033.jpg%3fno-logo&ehk=aQnn8uDFEnEfigKorccZZ38MZACNw6Pdg5KHrcFtasU%3d&risl=&pid=ImgRaw&r=0') no-repeat center center fixed;
+            background-size: cover; /* Imposta la dimensione dell'immagine a copertura */
+            background-position: center; /* Imposta la posizione dell'immagine al centro */
+        }
+
+        .titolo {
+            font-size: 24px;
+            font: bold;
+            color: white;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Menu -->
+    <div id="menu"></div>
+
+    <div class="container">
+        <div class="row justify-content-center mt-3">
+            <div class="col-md-8 titolo">
+                <!-- Titolo dinamico di benvenuto -->
+                <h1 id="elementoH1" class="text-center" style="display: none;"></h1>
+                <h2 class="text-center">Questa è la tua area personale:</h2>
+            </div>
+        </div>
+
+        <!-- Gruppo di card -->
+        <div class="card-deck mt-3" style="min-width: 315px;">
+            <!-- Card "Modifica Profilo" -->
+            <div class="card mb-4 col-sm-12 col-md-8 mx-auto">
+                <div class="card-body">
+                    <h5 class="card-title">Modifica Profilo</h5>
+                    <p class="card-text">Clicca qui per modificare il tuo profilo utente.</p>
+                    <a href="modifica_utente.html" class="btn btn-primary">Vai</a>
+                </div>
+            </div>
+
+            <!-- Card "Log Out" -->
+            <div class="card mb-4 col-md-8 mx-auto" style="min-width: 315px;">
+                <div class="card-body">
+                    <h5 class="card-title">Log Out</h5>
+                    <p class="card-text">Clicca qui per effettuare il log out dal tuo account.</p>
+                    <a class="btn btn-primary" href="#" onclick="logout()">Esci</a>
+                </div>
+            </div>
+
+            <!-- Card "Elimina Account" -->
+            <div class="card mb-4 col-md-8 mx-auto" style="min-width: 315px;">
+                <div class="card-body">
+                    <h5 class="card-title">Elimina Account</h5>
+                    <p class="card-text">Clicca qui per eliminare il tuo account definitivamente.</p>
+                    <button id="deleteButton" class="btn btn-danger info">Procedi</button>
+                </div>
+            </div>
+
+            <!-- Alert di conferma eliminazione -->
+            <div class="modal fade" id="confirmationModal" tabindex="-1" role="dialog" aria-labelledby="confirmationModalLabel" aria-hidden="true">
+                <div class="modal-dialog" role="document">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title" id="confirmationModalLabel">Conferma Eliminazione</h5>
+                        </div>
+                        <div class="modal-body">
+                            Sei sicuro di voler eliminare questo account?
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" data-dismiss="modal" id="annulla">Annulla</button>
+                            <button type="button" class="btn btn-danger" id="confirmDeleteButton">Elimina</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-ENjdO4Dr2bkBIFxQpeoTz1HIcje39Wm4jDKdf19U8gI4ddQ3GYNS7NTKfAdVQSZe"
+    crossorigin="anonymous"></script>
+    <script src="javascript/menu.js"></script>
+    <script src="javascript/generazioneToken.js"></script>
+    <script src="javascript/profilo.js"></script>
+
+    <script>
+        // Controlla se l'utente è loggato
+        if(loggedUser()){        
+            var username = sessionStorage.getItem('username');
+            // Mostra il saluto personalizzato
+            elementoH1.style.display = "block";
+            elementoH1.textContent = "Ciao " + username + "!";
+            
+            // Mostra l'alert di conferma eliminazione quando si clicca sul pulsante "Elimina Account"
+            document.getElementById("deleteButton").addEventListener("click", function () {
+                document.getElementById("confirmationModal").classList.add("show");
+                document.getElementById("confirmationModal").style.display = "block";
+            })
+
+            // Conferma l'eliminazione dell'account quando si clicca sul pulsante "Elimina" nell'alert
+            document.getElementById("confirmDeleteButton").addEventListener("click", function () {
+                document.getElementById("confirmationModal").style.display = "none";
+                eliminaUtente() //chiamata funzione per elimnarlo 
+            })
+
+            // Annulla l'operazione di eliminazione quando si clicca sul pulsante "Annulla" nell'alert
+            document.getElementById("annulla").addEventListener("click", function () {
+                document.getElementById("confirmationModal").style.display = "none";
+            })
+        }
+    </script>
+</body>
+</html>

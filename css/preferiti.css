@@ -1,0 +1,30 @@
+body {
+    background: url('https://wallpapersmug.com/download/1920x1080/39b255/material_design_geometric_stock_dark_black.jpg') no-repeat center center fixed;
+    background-size: cover; /* Imposta la dimensione dell'immagine a copertura */
+    background-position: center; /* Imposta la posizione dell'immagine al centro */
+}
+
+.titolo {
+    font-size: 24px;
+    font: bold;
+    color: white;
+    margin-bottom: 10px;
+}
+
+.card {
+    border: none;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+    text-align: center;
+    min-width: 200px; /* Imposta la larghezza minima */
+    max-width: 200px; /* Imposta la larghezza massima */
+    margin: 10px;
+}
+
+.artist-img {
+    width: 150px; /* Imposta la larghezza desiderata */
+    height: 150px; /* Imposta l'altezza desiderata */
+    object-fit: cover;
+    border-radius: 50%;
+    display: block;
+    margin: 0 auto;
+}

@@ -1,0 +1,2194 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "SNM - Social Network for Music",
+    "description": "Elenco delle APIs con annessa descrizione delle funzionalità e dei passaggi per la verifica della loro funzionalità",
+    "summary": "Libreria e Documentazione delle APIs",
+    "version": "3.1",
+    "contact": "email@studenti.unimi.it"
+  },
+  "host": "localhost:3100",
+  "basePath": "/",
+  "schemes": [
+    "http"
+  ],
+  "paths": {
+    "/": {
+      "get": {
+        "summary": "Pagina html (route)",
+        "description": "Definizione route per gestire richiesta HTTP specifica e reindirizzare alla giusta pagina HTML corrispondente.",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/homepage": {
+      "get": {
+        "summary": "Pagina html (route)",
+        "description": "Definizione route per gestire richiesta HTTP specifica e reindirizzare alla giusta pagina HTML corrispondente.",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/homepage.html": {
+      "get": {
+        "summary": "Pagina html (route)",
+        "description": "Definizione route per gestire richiesta HTTP specifica e reindirizzare alla giusta pagina HTML corrispondente.",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/profilo": {
+      "get": {
+        "summary": "Pagina html (route)",
+        "description": "Definizione route per gestire richiesta HTTP specifica e reindirizzare alla giusta pagina HTML corrispondente.",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/profilo.html": {
+      "get": {
+        "summary": "Pagina html (route)",
+        "description": "Definizione route per gestire richiesta HTTP specifica e reindirizzare alla giusta pagina HTML corrispondente.",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/registrati": {
+      "get": {
+        "summary": "Pagina html (route)",
+        "description": "Definizione route per gestire richiesta HTTP specifica e reindirizzare alla giusta pagina HTML corrispondente.",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/registrati.html": {
+      "get": {
+        "summary": "Pagina html (route)",
+        "description": "Definizione route per gestire richiesta HTTP specifica e reindirizzare alla giusta pagina HTML corrispondente.",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/login": {
+      "get": {
+        "summary": "Pagina html (route)",
+        "description": "Definizione route per gestire richiesta HTTP specifica e reindirizzare alla giusta pagina HTML corrispondente.",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      },
+      "post": {
+        "summary": "Login utente",
+        "description": "Verifica se l'utente è presente nel database",
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "email": {
+                  "example": "any"
+                },
+                "password": {
+                  "example": "any"
+                }
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/login.html": {
+      "get": {
+        "summary": "Pagina html (route)",
+        "description": "Definizione route per gestire richiesta HTTP specifica e reindirizzare alla giusta pagina HTML corrispondente.",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/preferiti": {
+      "get": {
+        "summary": "Pagina html (route)",
+        "description": "Definizione route per gestire richiesta HTTP specifica e reindirizzare alla giusta pagina HTML corrispondente.",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/preferiti.html": {
+      "get": {
+        "summary": "Pagina html (route)",
+        "description": "Definizione route per gestire richiesta HTTP specifica e reindirizzare alla giusta pagina HTML corrispondente.",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/modifica_utente": {
+      "get": {
+        "summary": "Pagina html (route)",
+        "description": "Definizione route per gestire richiesta HTTP specifica e reindirizzare alla giusta pagina HTML corrispondente.",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/modifica_utente.html": {
+      "get": {
+        "summary": "Pagina html (route)",
+        "description": "Definizione route per gestire richiesta HTTP specifica e reindirizzare alla giusta pagina HTML corrispondente.",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/mod_password": {
+      "get": {
+        "summary": "Pagina html (route)",
+        "description": "Definizione route per gestire richiesta HTTP specifica e reindirizzare alla giusta pagina HTML corrispondente.",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/mod_password.html": {
+      "get": {
+        "summary": "Pagina html (route)",
+        "description": "Definizione route per gestire richiesta HTTP specifica e reindirizzare alla giusta pagina HTML corrispondente.",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/ricerca": {
+      "get": {
+        "summary": "Pagina html (route)",
+        "description": "Definizione route per gestire richiesta HTTP specifica e reindirizzare alla giusta pagina HTML corrispondente.",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/ricerca.html": {
+      "get": {
+        "summary": "Pagina html (route)",
+        "description": "Definizione route per gestire richiesta HTTP specifica e reindirizzare alla giusta pagina HTML corrispondente.",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/infoSong": {
+      "get": {
+        "summary": "Pagina html (route)",
+        "description": "Definizione route per gestire richiesta HTTP specifica e reindirizzare alla giusta pagina HTML corrispondente.",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/infoSong.html": {
+      "get": {
+        "summary": "Pagina html (route)",
+        "description": "Definizione route per gestire richiesta HTTP specifica e reindirizzare alla giusta pagina HTML corrispondente.",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/playlist": {
+      "get": {
+        "summary": "Pagina html (route)",
+        "description": "Definizione route per gestire richiesta HTTP specifica e reindirizzare alla giusta pagina HTML corrispondente.",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      },
+      "post": {
+        "summary": "Creazione playlist",
+        "description": "Creazione di una nuova playlist da zero",
+        "parameters": [
+          {
+            "name": "object",
+            "in": "body",
+            "description": "Informazioni playlist da creare",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "creator": {
+                  "type": "string",
+                  "example": ""
+                },
+                "titolo": {
+                  "type": "string",
+                  "example": ""
+                },
+                "descrizione": {
+                  "type": "string",
+                  "example": ""
+                },
+                "tag": {
+                  "type": "array",
+                  "example": [],
+                  "items": {}
+                },
+                "pubblica": {
+                  "type": "boolean",
+                  "example": false
+                }
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/playlist.html": {
+      "get": {
+        "summary": "Pagina html (route)",
+        "description": "Definizione route per gestire richiesta HTTP specifica e reindirizzare alla giusta pagina HTML corrispondente.",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/creaPlaylist": {
+      "get": {
+        "summary": "Pagina html (route)",
+        "description": "Definizione route per gestire richiesta HTTP specifica e reindirizzare alla giusta pagina HTML corrispondente.",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/creaPlaylist.html": {
+      "get": {
+        "summary": "Pagina html (route)",
+        "description": "Definizione route per gestire richiesta HTTP specifica e reindirizzare alla giusta pagina HTML corrispondente.",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/schedaPlaylist": {
+      "get": {
+        "summary": "Pagina html (route)",
+        "description": "Definizione route per gestire richiesta HTTP specifica e reindirizzare alla giusta pagina HTML corrispondente.",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/schedaPlaylist.html": {
+      "get": {
+        "summary": "Pagina html (route)",
+        "description": "Definizione route per gestire richiesta HTTP specifica e reindirizzare alla giusta pagina HTML corrispondente.",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/modificaPlaylist": {
+      "get": {
+        "summary": "Pagina html (route)",
+        "description": "Definizione route per gestire richiesta HTTP specifica e reindirizzare alla giusta pagina HTML corrispondente.",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/modificaPlaylist.html": {
+      "get": {
+        "summary": "Pagina html (route)",
+        "description": "Definizione route per gestire richiesta HTTP specifica e reindirizzare alla giusta pagina HTML corrispondente.",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/community": {
+      "get": {
+        "summary": "Pagina html (route)",
+        "description": "Definizione route per gestire richiesta HTTP specifica e reindirizzare alla giusta pagina HTML corrispondente.",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      },
+      "post": {
+        "summary": "Creazione Community",
+        "description": "Creazione di una nuova community",
+        "parameters": [
+          {
+            "name": "object",
+            "in": "body",
+            "description": "Informazioni community da creare",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "creator": {
+                  "type": "string",
+                  "example": ""
+                },
+                "titolo": {
+                  "type": "string",
+                  "example": ""
+                },
+                "descrizione": {
+                  "type": "string",
+                  "example": ""
+                },
+                "tag": {
+                  "type": "array",
+                  "example": [],
+                  "items": {}
+                }
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/community.html": {
+      "get": {
+        "summary": "Pagina html (route)",
+        "description": "Definizione route per gestire richiesta HTTP specifica e reindirizzare alla giusta pagina HTML corrispondente.",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/creaCommunity": {
+      "get": {
+        "summary": "Pagina html (route)",
+        "description": "Definizione route per gestire richiesta HTTP specifica e reindirizzare alla giusta pagina HTML corrispondente.",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/creaCommunity.html": {
+      "get": {
+        "summary": "Pagina html (route)",
+        "description": "Definizione route per gestire richiesta HTTP specifica e reindirizzare alla giusta pagina HTML corrispondente.",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/modificaCommunity": {
+      "get": {
+        "summary": "Pagina html (route)",
+        "description": "Definizione route per gestire richiesta HTTP specifica e reindirizzare alla giusta pagina HTML corrispondente.",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/modificaCommunity.html": {
+      "get": {
+        "summary": "Pagina html (route)",
+        "description": "Definizione route per gestire richiesta HTTP specifica e reindirizzare alla giusta pagina HTML corrispondente.",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/schedaCommunity": {
+      "get": {
+        "summary": "Pagina html (route)",
+        "description": "Definizione route per gestire richiesta HTTP specifica e reindirizzare alla giusta pagina HTML corrispondente.",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/schedaCommunity.html": {
+      "get": {
+        "summary": "Pagina html (route)",
+        "description": "Definizione route per gestire richiesta HTTP specifica e reindirizzare alla giusta pagina HTML corrispondente.",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/alert.html": {
+      "get": {
+        "summary": "Pagina html (route)",
+        "description": "Definizione route per gestire richiesta HTTP specifica e reindirizzare alla giusta pagina HTML corrispondente.",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/users": {
+      "post": {
+        "summary": "Registrazione utente",
+        "description": "Creazione di un nuovo utente",
+        "parameters": [
+          {
+            "name": "object",
+            "in": "body",
+            "description": "Dati dell'utente da inserire nel database",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "nome": {
+                  "type": "string",
+                  "example": ""
+                },
+                "cognome": {
+                  "type": "string",
+                  "example": ""
+                },
+                "username": {
+                  "type": "string",
+                  "example": ""
+                },
+                "email": {
+                  "type": "string",
+                  "example": ""
+                },
+                "password": {
+                  "type": "string",
+                  "example": ""
+                }
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/users/{id}": {
+      "get": {
+        "summary": "Artisti e generi preferiti utente",
+        "description": "Ritorna gli artisti e i generi preferiti dell'utente (utile in preferiti.html)",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      },
+      "delete": {
+        "summary": "Elimina utente",
+        "description": "Eliminazione di un utente dato l'id",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/users/{id}/artista": {
+      "put": {
+        "summary": "Aggiunta artista preferito",
+        "description": "Aggiunge un\\'artista preferito all'utente",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "object",
+            "in": "body",
+            "description": "Id dell'artista da aggiungere tra i preferiti",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "artisti": {
+                  "type": "string",
+                  "example": ""
+                }
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      },
+      "delete": {
+        "summary": "Rimozione artista preferito",
+        "description": "Rimuove un'artista preferito dall\\'utente da preferiti.js",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "object",
+            "in": "body",
+            "description": "Id dell'artista",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "artisti": {
+                  "type": "string",
+                  "example": ""
+                }
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/users/{id}/genere": {
+      "put": {
+        "summary": "Aggiunta genere preferito",
+        "description": "Aggiunge un genere preferito all\\'utente",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "object",
+            "in": "body",
+            "description": "Genere da aggiungere all'utente",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "preferenze_musicali": {
+                  "type": "string",
+                  "example": ""
+                }
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      },
+      "delete": {
+        "summary": "Rimozione genere preferito",
+        "description": "Rimuove un genere preferito dall'utente da preferiti.js",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "object",
+            "in": "body",
+            "description": "Genere da rimuovere",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "preferenze_musicali": {
+                  "type": "string",
+                  "example": ""
+                }
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/users/{id}/info": {
+      "get": {
+        "summary": "Carica informazioni utenti",
+        "description": "Carica le informazioni dell'utente all'interno del form che permette la modifica delle informazioni dell'utente",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/users/{id}/profilo": {
+      "put": {
+        "summary": "Aggiorna utente (senza password)",
+        "description": "Aggiornamento info di un utente (esclusa la password) dato il suo id",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "object",
+            "in": "body",
+            "description": "Dati dell'utente da aggiornare nel database",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "nome": {
+                  "type": "string",
+                  "example": ""
+                },
+                "cognome": {
+                  "type": "string",
+                  "example": ""
+                },
+                "username": {
+                  "type": "string",
+                  "example": ""
+                },
+                "email": {
+                  "type": "string",
+                  "example": ""
+                }
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/users/{id}/password": {
+      "put": {
+        "summary": "Modifica password",
+        "description": "Aggiornamento della password dell\\'utente dato l\\'id",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "object",
+            "in": "body",
+            "description": "Password da aggiornare: fornire vecchia e poi nuova password",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "password.vecchia": {
+                  "type": "string",
+                  "example": ""
+                },
+                "password.nuova": {
+                  "type": "string",
+                  "example": ""
+                }
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/ottieniUsername/{userId}": {
+      "get": {
+        "summary": "Username di un utente dato l'id",
+        "description": "Restituisce l'username di un utente dato l'id (usata in modifica community)",
+        "parameters": [
+          {
+            "name": "userId",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/playlist/{id}/info": {
+      "get": {
+        "summary": "Informazioni su una playlist specifica",
+        "description": "Ritorna tutte le informazioni di una specifica playlist",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/playlist/{id}/canzone": {
+      "put": {
+        "summary": "Aggiunta canzone in una playlist",
+        "description": "Aggiunge una canzone nella playlist dato l\\'id di questa",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "object",
+            "in": "body",
+            "description": "Canzone da aggiungere alla playlist",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "canzoni": {
+                  "type": "string",
+                  "example": ""
+                }
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/playlist/{id}/aggiungiAiPreferiti": {
+      "put": {
+        "summary": "Aggiunta canzone nella playlist preferiti",
+        "description": "Aggiunge una canzone nella playlist preferiti dato l\\'id dell\\'utente",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "object",
+            "in": "body",
+            "description": "Canzone da aggiungere alla playlist preferiti dell'utente",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "preferiti": {
+                  "type": "string",
+                  "example": ""
+                }
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/playlist/{id}/rimuoviDaiPreferiti": {
+      "delete": {
+        "summary": "Rimuove canzone da playlist preferiti",
+        "description": "Dato l'id di una canzone, la rimuove dalla playlist preferiti dell'utente",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/playlist/{id}/preferita/{idCanzone}": {
+      "get": {
+        "summary": "Verifica canzone preferita",
+        "description": "Verifica se una determinata canzone presente in una playlist è una canzone preferita",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "idCanzone",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/playlist/{id}/{canzone}": {
+      "delete": {
+        "summary": "Rimozione canzone da playlist",
+        "description": "Dato l'id di una playlist e l'id di una canzone in essa contenuta, la rimuove",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "canzone",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/playlist/public": {
+      "get": {
+        "summary": "Playlist pubbliche",
+        "description": "Viene utilizzato per ritornare tutte le playlist pubbliche",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/playlistPreferiti/{id}/{canzone}": {
+      "delete": {
+        "summary": "Rimozione canzone da playlist preferiti",
+        "description": "Rimuove una canzone da preferiti dall'utente",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "canzone",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/playlistprivate/{id}": {
+      "get": {
+        "summary": "Playlist create da un utente",
+        "description": "Viene utilizzato per restituire tutte le playlist create dall'utente",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/playlist/{id}": {
+      "get": {
+        "summary": "Playlist create da un utente + quelle seguite",
+        "description": "Viene utilizzato per restituire tutte le playlist create dall'utente e quelle seguite",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      },
+      "delete": {
+        "summary": "Cancella playlist",
+        "description": "Eliminazione totale di una playlist dato l'id",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/playlist/utente/{id}": {
+      "get": {
+        "summary": "Informazione playlist di un utente dato l'id della playlist",
+        "description": "Restituisce le informazioni della playlist con l'ID specificato",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/playlist/{id}/update": {
+      "put": {
+        "summary": "Aggiornamento playlist",
+        "description": "Aggiornamento di una playlist dato l\\'id",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "object",
+            "in": "body",
+            "description": "Informazioni playlist da aggiornare (attenzione che i campi vuoti sovrascrivono i dati nel database)",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "titolo": {
+                  "type": "string",
+                  "example": ""
+                },
+                "descrizione": {
+                  "type": "string",
+                  "example": ""
+                },
+                "tag": {
+                  "type": "array",
+                  "example": [],
+                  "items": {}
+                },
+                "pubblica": {
+                  "type": "boolean",
+                  "example": false
+                }
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/playlist/{idUtente}/{idPlaylist}/verificaCreator": {
+      "get": {
+        "summary": "Verifica proprietario playlist",
+        "description": "Viene utilizzata per verificare se una playlist pubblica può essere modificata o meno (potrà essere modificata solo dal vero creator)",
+        "parameters": [
+          {
+            "name": "idUtente",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "idPlaylist",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "201": {
+            "description": "Created"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/playlist/{idUtente}/{idPlaylist}/Nseguiti": {
+      "get": {
+        "summary": "Verifica se utente segue una playlist",
+        "description": "Verifica se l'utente segue una determinata playlist",
+        "parameters": [
+          {
+            "name": "idUtente",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "idPlaylist",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "201": {
+            "description": "Created"
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/playlistPreferiti/{id}": {
+      "get": {
+        "summary": "Playlist preferite",
+        "description": "Ritorna le playlist preferite di un utente",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/playlist/{idUtente}/{idPlaylist}": {
+      "post": {
+        "summary": "Importa playlist",
+        "description": "Importa una playlist pubblica in privata dell'utente",
+        "parameters": [
+          {
+            "name": "idUtente",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "idPlaylist",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/playlist/{idPlaylist}/{idUtente}": {
+      "get": {
+        "summary": "Playlist seguita",
+        "description": "Verifica se l'utente segue una determinata playlist o meno",
+        "parameters": [
+          {
+            "name": "idPlaylist",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "idUtente",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "201": {
+            "description": "Created"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/like/{playlistId}": {
+      "put": {
+        "summary": "Follow ad una playlist",
+        "description": "Seguire una playlist dato l\\'id dell\\'utente e della playlist",
+        "parameters": [
+          {
+            "name": "playlistId",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "object",
+            "in": "body",
+            "description": "Id dell'utente che vuole seguire una playlist",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "like": {
+                  "type": "string",
+                  "example": ""
+                }
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/community/home": {
+      "get": {
+        "summary": "Community homepage",
+        "description": "Viene utilizzato per ottenere tutte le community che dovranno essere mostrate nella homepage",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/community/{id}": {
+      "get": {
+        "summary": "Community dato il suo id",
+        "description": "Ritorna le informazioni di una specifica comunity",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      },
+      "delete": {
+        "summary": "Cancellazione di una community",
+        "description": "Cancellazione di una community dato il suo id",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/community/{id}/update": {
+      "put": {
+        "summary": "Aggiornamento community",
+        "description": "Aggiornamento di una community dato l\\'id",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "object",
+            "in": "body",
+            "description": "Informazioni community da aggiornare (attenzione che i campi vuoti sovrascrivono i dati nel database)",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "titolo": {
+                  "type": "string",
+                  "example": ""
+                },
+                "descrizione": {
+                  "type": "string",
+                  "example": ""
+                },
+                "tag": {
+                  "type": "array",
+                  "example": [],
+                  "items": {}
+                },
+                "membri": {
+                  "type": "array",
+                  "example": [],
+                  "items": {}
+                }
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/entraCommunity/{communityId}": {
+      "put": {
+        "summary": "Entrare in una community",
+        "description": "Aggiungiamo l\\'utente all\\'interno dell\\'array che contiene gli utenti che fanno parte di una community dato l\\'id dell\\'utente e della community",
+        "parameters": [
+          {
+            "name": "communityId",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "object",
+            "in": "body",
+            "description": "Id dell'utente che vuole entrare nella community",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "membri": {
+                  "type": "string",
+                  "example": ""
+                }
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/community/{userId}/{communityId}/abbandona": {
+      "delete": {
+        "summary": "Abbandono community",
+        "description": "Rimuove un utente tra i memebri di una community",
+        "parameters": [
+          {
+            "name": "userId",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "communityId",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "201": {
+            "description": "Created"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/community/{id}/info": {
+      "get": {
+        "summary": "Ottieni community create o seguite da un utente",
+        "description": "Viene utilizzata per ottenere tutte le community che sono state create o seguite da un utente",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/community/appartiene/{idCommunity}/{idUtente}": {
+      "get": {
+        "summary": "Dato un id verifichiamo se l'utente x appartiene alla community",
+        "description": "Ritorna 200 se l'utente è già dentro la community, 201 altrimenti",
+        "parameters": [
+          {
+            "name": "idCommunity",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "idUtente",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "201": {
+            "description": "Created"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/community/{idUtente}/{idCommunity}/verificaCreator": {
+      "get": {
+        "summary": "Verifica proprietario playlist",
+        "description": "Viene utilizzata per verificare se una playlist pubblicata nella community può essere rimossa o meno (potrà essere modificata solo dal vero creator)",
+        "parameters": [
+          {
+            "name": "idUtente",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "idCommunity",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "201": {
+            "description": "Created"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/community/aggiungiPlaylist/{idPlaylist}/{idCommunity}": {
+      "put": {
+        "summary": "Aggiunge una playlist alla community",
+        "description": "Dato l\\'id di una playlist, la aggiunge in una community",
+        "parameters": [
+          {
+            "name": "idPlaylist",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "idCommunity",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "201": {
+            "description": "Created"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/mostraPlaylistCommunity/{id}": {
+      "get": {
+        "summary": "Playlist appartenenenti a una community",
+        "description": "Viene utilizzato per restituire tutte le playlist di una specifica community",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/community/rimuoviPlaylist/{playlistId}/{communityId}": {
+      "delete": {
+        "summary": "Cancellazione playlist di una community",
+        "description": "Dato l'id della playlist e l'id della community in cui c'è, la si elimina (solo se creator community o creator playlist)",
+        "parameters": [
+          {
+            "name": "playlistId",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "communityId",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,78 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500&display=swap');
+
+body{
+    font-family: 'Poppins', sans-serif;
+    background: url('https://images6.alphacoders.com/351/thumb-1920-351001.jpg') no-repeat center center fixed;
+    background-size: cover; /* Imposta la dimensione dell'immagine a copertura */
+    background-position: center; /* Imposta la posizione dell'immagine al centro */
+}
+
+
+
+/*------------ Container modifica ------------*/
+.box-area{
+    width: 930px;
+    margin: 20px;
+    min-width: 350px;
+}
+
+/*------------ Right box ------------*/
+.right-box{
+    padding: 40px 30px 40px 40px;
+}
+
+
+
+/*------------ Custom Placeholder ------------*/
+::placeholder{
+    font-size: 16px;
+}
+
+
+
+.rounded-4{
+    border-radius: 20px;
+}
+
+
+
+.rounded-5{
+    border-radius: 30px;
+}
+
+
+
+.disabled {
+    pointer-events: none; /* Impedisce l'interazione con il link */
+    text-decoration: none; /* Rimuove sottolineatura (se presente) */
+}
+
+
+
+a {
+    text-decoration: none;
+    font-weight: bold;
+}
+
+
+
+#element-container-tag .card {
+    max-width: 172.83px;  /* Imposta la larghezza minima */
+}
+
+/*------------ For small screens------------*/
+
+@media only screen and (max-width: 768px){
+
+     .box-area{
+        margin: 10 20px;
+     }
+     .left-box{
+        height: 100px;
+        overflow: hidden;
+     }
+     .right-box{
+        padding: 20px;
+     }
+
+}

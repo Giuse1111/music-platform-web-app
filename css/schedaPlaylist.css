@@ -1,0 +1,53 @@
+body{
+    background: url("https://static.vecteezy.com/ti/vettori-gratis/p3/5861610-semplice-nero-astratto-sfondo-scuro-illustrazione-geometrica-vettoriale.jpg") no-repeat center center fixed;
+    background-size: cover; /* Imposta la dimensione dell'immagine a copertura */
+    background-position: center; /* Imposta la posizione dell'immagine al centro */
+    overflow: hidden;
+}
+
+h1, h2 {
+    color : black;
+    text-align: center;
+}
+
+html, body {
+    height: 100%;
+}
+
+.container-full {
+    height: calc(100vh - 56px); /* 100vh rappresenta l'altezza della finestra del browser, sottrai 56px per il menu */
+    overflow-y: auto; /* Aggiungi uno scorrimento verticale se necessario */
+}
+
+
+.col{
+    align-items: center;
+    justify-content: center;
+    justify-items: center;
+    
+}
+.row{
+    padding: 2%;
+    justify-content: center;
+}
+
+.container{
+    justify-items: center;
+}
+
+h3 {
+    color:black;
+    font-size: large;
+    text-align: center; 
+}
+
+#container-canzoni {
+    color: black;
+    font-size: large;
+    text-align: center;
+    align-items: center;
+}
+
+/* .delete-button {
+    display: none;
+} */

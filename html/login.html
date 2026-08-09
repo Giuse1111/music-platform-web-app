@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-KK94CHFLLe+nY2dmCWGMq91rCGa5gtU4mk92HdvYe+M/SXH301p5ILy+dN9+nJOZ" crossorigin="anonymous">
+    <link rel="stylesheet" href="css/login.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+
+<body>
+  <!-- Menu -->
+  <div id="menu"></div>
+
+  <!-- Div per gli alert di successo e fallimento -->
+  <div id="alert-success" class="alert alert-success d-none" role="alert"></div>
+  <div id="alert-failure" class="alert alert-danger d-none" role="alert"></div>
+
+  <!-- Container principale -->
+  <div class="container d-flex justify-content-center align-items-center min-vh-100"> 
+    <!--Container Login-->
+    <div class="row border rounded-5 p-3 bg-white shadow box-area"> 
+
+      <!-- Colonna sinistra - Immagine e titolo -->
+      <div class="col-md-6 rounded-4 d-flex justify-content-center align-items-center flex-column left-box" style="background: #10be4a;">
+        <div class="featured-image mb-3">
+          <!-- Immagine del social network -->
+         <img src="https://cdn-icons-png.flaticon.com/256/3845/3845874.png" class="img-fluid" style="width: 250px;">
+        </div>
+        <p class="text-white fs-2" style="font-family: 'Courier New', Courier, monospace; font-weight: 600;">S.N.M.</p>
+        <!-- Titolo del social network -->
+        <small class="text-white text-wrap text-center" style="width: 20rem;font-family: 'Courier New', Courier, monospace;"><b>Social Network For Music</b></small>
+      </div>
+
+      <!-- Colonna destra - Form di login -->
+      <div class="col-md-6 right-box">  
+        <div class="row align-items-center">
+          <!-- Testo di benvenuto -->
+          <div class="header-text mb-4">
+            <h2>Bentornato!</h2>
+          </div>
+
+          <!-- Campo email -->
+          <div class="input-group mb-3">
+            <input type="email" id="email" class="form-control form-control-lg bg-light fs-6" placeholder="Email address" maxlength="47">
+          </div>
+          
+          <!-- Campo password -->
+          <div class="input-group mb-3">
+            <input type="password" id="password" class="form-control form-control-lg bg-light fs-6" placeholder="Password" maxlength="24" onkeyup="checkEnter(event)">
+          </div>
+
+          <!-- Pulsante di login -->
+          <div class="input-group mb-3">
+            <button onclick="login()" class="btn btn-lg btn-primary w-100 fs-6">Login</button>
+          </div>
+          <!-- Link per registrarsi -->
+          <div class="row">
+            <small>Non hai un account? <a href="registrati.html">Sign Up</a></small>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-ENjdO4Dr2bkBIFxQpeoTz1HIcje39Wm4jDKdf19U8gI4ddQ3GYNS7NTKfAdVQSZe"
+    crossorigin="anonymous"></script>
+    <script src="javascript/menu.js"></script>
+    <script src="javascript/login.js"></script>
+    <script src="javascript/generazioneToken.js"></script>
+
+    <!-- Script per disabilitare il link alla homepage -->
+    <script>
+      disabilitaHome();
+      
+      // Verifica se la funzione per generare il token è già stata eseguita
+      if (localStorage.getItem('funzioneEseguita') == null) {
+        localStorage.setItem("funzioneEseguita", "false");
+      }
+
+      var funzioneGiaEseguita = localStorage.getItem("funzioneEseguita");
+
+      // Se la funzione non dovesse aver generato il token dobbiamo generarlo
+      if (funzioneGiaEseguita == 'false') { // Il valore nel local storage è una stringa, non un booleano 
+          generaToken();
+      }
+    
+      // Gestisce il messaggio di benvenuto dopo la registrazione
+      var parameters = new URLSearchParams(window.location.search).get('msg');
+      if (parameters != null) {
+        parameters += " con successo! Ora puoi effettuare il login:";
+
+        document.getElementById('alert-success').classList.remove('d-none');
+        document.getElementById('alert-success').innerHTML = parameters;
+
+        // Rimuove il parametro "msg" dall'URL dopo 5 secondi
+        setTimeout(function () {
+          var urlWithoutMsg = window.location.href.split('?')[0];
+          history.replaceState(null, null, urlWithoutMsg);
+
+          // Nasconde il messaggio di successo dopo 1 secondo (4 secondi + 1 secondo di setTimeout precedente)
+          setTimeout(function () {
+            document.getElementById('alert-success').classList.add('d-none');
+          }, 1000);
+        }, 4000);
+      }
+
+      // Funzione per controllare se viene premuto il tasto "Enter" nella password
+      function checkEnter(event) {
+        if (event.key === "Enter") {
+          login();
+        }
+      }
+    </script>
+</body>
+</html>

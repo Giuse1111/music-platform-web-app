@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Homepage</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-4bw+/aepP/YC94hEpVNVgiZdgIC5+VKNBQNGCHeKRQN+PtmoHDEXuppvnDJzQIu9" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="css/homepage.css">
+    <link rel="stylesheet" href="css/cardCommunity.css">
+    <link rel="stylesheet" href="css/cardPlaylist.css">
+</head>
+<body>
+    <!-- Menu -->
+    <div id="menu"></div>
+
+    <div class="container mt-4">
+        <!-- Sezione per le playlist pubbliche -->
+        <div class="row mb-4" id="titolo">
+            <!-- Intestazione per le playlist pubbliche -->
+            <h1>Playlist pubbliche: </h1>
+        </div>
+
+        <!-- Riga in cui appariranno le playlist pubbliche di altri utenti -->
+        <div class="row mb-4" id="playlist-pubbliche">
+            <div class="row card-container" id="container-playlist">
+                <!-- Le card delle playlist pubbliche saranno generate dinamicamente qui -->
+            </div>
+        </div>
+            
+
+        <!-- Sezione brani suggeriti -->
+        <div class="row mb-4" id="titolo">
+            <!-- Intestazione per i brani suggeriti -->
+            <h1>Brani suggeriti: </h1>
+
+            <!-- Container per gli alert -->
+            <div class="alert-container"></div>
+        </div>
+
+        <!-- Riga in cui appariranno i brani suggeriti per l'utente -->
+        <div class="row mb-4">
+            <div class="card-container" id="container-canzoni">
+                <!-- Le card dei brani suggeriti saranno generate dinamicamente qui -->
+            </div>
+        </div>
+
+         <!-- Riga per il bottone che permette di cambiare i brani suggeriti -->
+         <div class="row mt-2 justify-content-center">
+            <div class="col-auto text-center"> <!-- Utilizzo di col-auto per ridurre la larghezza al minimo necessario -->
+                <button type="button" id="genera-suggeriti" class="btn btn-success" onclick="suggeriti()">Genera nuovi suggeriti</button>
+            </div>
+        </div>
+
+
+         <!-- Sezione per le community -->
+         <div class="row mb-4" id="titolo">
+            <!-- Intestazione per le community -->
+            <h1>Community: </h1>
+        </div>
+
+         <!-- Riga in cui appariranno le community -->
+         <div class="row mb-4">
+            <div class="card-container" id="container-community">
+                <!-- Le card delle community saranno generate dinamicamente qui -->
+            </div>
+        </div>
+    </div>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/js/bootstrap.bundle.min.js" integrity="sha384-HwwvtgBNo3bZJJLYd8oVXjrBZt8cqVSpeBNS5n7C8IVInixGAoxmnlMuBnhbgrkm" crossorigin="anonymous"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="javascript/menu.js"></script>
+    <script src="javascript/generazioneToken.js"></script>
+    <script src="javascript/homepage.js"></script>
+
+    <!-- Script per controllare se l'utente è loggato e generare il token automaticamente quando scade -->
+    <script>
+        if(loggedUser()){
+            //CODICE PER FAR GENERARE IL TOKEN IN AUTOMATICO QUANDO SCADE
+            var funzioneGiaEseguita = localStorage.getItem("funzioneEseguita");
+            if (funzioneGiaEseguita == 'false') { // Il valore nel local storage è una stringa, non un booleano
+                generaToken();
+            }
+
+            // Richiamo delle funzioni per mostrare le sezioni della homepage
+            suggeriti();
+            playlistPubblicheHome();
+            recuperaCommunity();
+        }
+    </script>
+</body>
+</html>

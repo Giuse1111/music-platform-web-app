@@ -1,0 +1,9 @@
+body {
+    background: url('https://static.vecteezy.com/ti/vettori-gratis/p1/1225154-nero-low-poly-geometrica-sfondo-vettoriale.jpg') no-repeat center center fixed;
+    background-size: cover; /* Imposta la dimensione dell'immagine a copertura */
+    background-position: center; /* Imposta la posizione dell'immagine al centro */
+}
+
+h1 {
+    color: white;
+}

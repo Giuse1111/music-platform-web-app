@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Preferiti</title>
+
+    <link rel="stylesheet" href="css/preferiti.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-KK94CHFLLe+nY2dmCWGMq91rCGa5gtU4mk92HdvYe+M/SXH301p5ILy+dN9+nJOZ" crossorigin="anonymous">    
+    
+    <!--Link per visualizzare le icone-->  
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+
+<body>
+    <!-- Menu -->
+    <div id="menu"></div>
+
+    <!-- Sezione per gli artisti -->
+    <div class="container p-3">
+        <div class="row">
+            <!-- Barra di ricerca per gli artisti -->
+            <div class="input-group input-group-lg" id="cA">
+                <input type="text" id="cercaArtista" class="form-control" placeholder="Cerca Artista" oninput="">
+
+                <!-- Bottone per aggiungere l'artista -->
+                <button onclick="aggiungiArtistaUtente()" id="addArt" class="btn btn-success" disabled="true">Aggiungi</button>
+            </div>
+        </div>
+
+        <div class="row">
+            <!-- Selezione degli artisti -->
+            <div class="input-group mb-3">
+                <select id="artista" class="form-select" style="display: none;" id="artista" multiple></select>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="row titolo">
+                <!-- Titolo della sezione -->
+                <h1>I tuoi artisti preferiti:</h1>
+            </div>
+
+            <!-- Contenitore per le card degli artisti -->
+            <div class="row">
+                <div class="card-container" id="element-container-artisti"> 
+                        <!-- Card autogenerate -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sezione per i generi -->
+    <div class="container p-3" id="container-generi"> 
+        <div class="row">
+            <!-- Barra di ricerca per i generi -->
+            <div class="input-group input-group-lg" id="cG">
+                <input id="cercaGenere" type="text" class="form-control" placeholder="Cerca Generi" onkeydown="cercaGeneri(this.value)">
+
+                <!-- Bottone per aggiungere il genere -->
+                <button onclick="aggiungiGenereUtente()" class="btn btn-success" id="add"
+                    disabled="true">Aggiungi</button>
+
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="input-group mb-3">
+                <select id="generi" class="form-select" id="generi"  multiple style="display: none;">
+                </select>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="row titolo">
+                <!-- Titolo della sezione -->
+                <h1>I tuoi generi preferiti:</h1>
+            </div>
+
+            <div class="row">
+                <!-- Contenitore per le card dei generi -->
+                <div class="card-container" id="card-generi">
+                    <!-- Card autogenerate -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/js/bootstrap.bundle.min.js" integrity="sha384-HwwvtgBNo3bZJJLYd8oVXjrBZt8cqVSpeBNS5n7C8IVInixGAoxmnlMuBnhbgrkm" crossorigin="anonymous"></script>
+    <script src="javascript/menu.js"></script>
+    <script src="javascript/generazioneToken.js"></script>
+    <script src="javascript/preferiti.js"></script>
+
+    <script>
+        if(loggedUser()){
+            //CODICE PER FAR GENERARE IL TOKEN IN AUTOMATICO QUANDO SCADE
+            var funzioneGiaEseguita = localStorage.getItem("funzioneEseguita");
+            if (funzioneGiaEseguita == 'false') { // Il valore nel local storage è una stringa, non un booleano 
+                generaToken();
+            }
+
+            // Chiama la funzione gestioneSearch (definita in area_personale.js) quando la pagina è completamente caricata
+            document.addEventListener('DOMContentLoaded', gestioneSearch);
+
+            // Chiama la funzione getArtistiUtente (definita in area_personale.js) quando la pagina è completamente caricata
+            document.addEventListener('DOMContentLoaded', getArtistiUtente);
+
+            // Chiama la funzione getGeneriUtente quando la pagina è completamente caricata
+            document.addEventListener('DOMContentLoaded', getGeneriUtente);
+
+            // Chiama la funzione getGeneriSpotify quando la pagina è completamente caricata
+            document.addEventListener('DOMContentLoaded', getGeneriSpotify);
+            
+            // Aggiorna lo stato del bottone "Aggiungi" quando il valore dell'input "cercaGenere" cambia
+            document.getElementById("cercaGenere").addEventListener("change", function () {
+                if (this.value !== "") {
+                    document.getElementById("add").disabled = false
+                } else {
+                    document.getElementById("add").disabled = true
+                }
+            })
+
+            // Aggiorna lo stato del bottone "Aggiungi" quando la selezione dei generi cambia
+            document.getElementById("generi").addEventListener("change", function () {
+                if (this.value !== "") {
+                    document.getElementById("add").disabled = false;
+                } else {
+                    document.getElementById("add").disabled = true;
+                }
+            })
+
+            // Associa il valore dell'input "cercaGenere" alla selezione dei generi
+            var inputCercaGenere = document.getElementById('cercaGenere')
+            var selectGeneri = document.getElementById('generi')
+
+            selectGeneri.addEventListener('change', function () {
+                inputCercaGenere.value = selectGeneri.value;
+            });
+
+            // Mostra la selezione dei generi quando l'input "cercaGenere" è in focus
+            inputCercaGenere.addEventListener('focus', function () {
+                selectGeneri.style.display = "block";
+            });
+
+            // Associa il valore selezionato nella selezione dei generi all'input "cercaGenere"
+            selectGeneri.addEventListener('change', function () {
+                inputCercaGenere.value = selectGeneri.value;
+            }); 
+        }
+    </script>
+</body>
+</html>
+
+

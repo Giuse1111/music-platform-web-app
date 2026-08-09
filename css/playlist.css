@@ -1,0 +1,9 @@
+body {
+    background: url('https://4kwallpapers.com/images/wallpapers/windows-11-dark-mode-abstract-background-black-background-3840x2160-8710.jpg') no-repeat center center fixed;
+    background-size: cover; /* Imposta la dimensione dell'immagine a copertura */
+    background-position: center; /* Imposta la posizione dell'immagine al centro */
+}
+
+h1 {
+    color: white;
+}

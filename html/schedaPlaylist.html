@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scheda Playlist</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-4bw+/aepP/YC94hEpVNVgiZdgIC5+VKNBQNGCHeKRQN+PtmoHDEXuppvnDJzQIu9" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="css/schedaPlaylist.css">
+</head>
+<body>
+    <!-- Menu -->
+    <div id="menu"></div>
+
+    <!-- Layout della scheda playlist -->
+    <div class="container-fluid container-full">
+        <div class="row">
+            <!-- Sezione informazioni playlist -->
+            <div class="col-md-4 bg-white rounded mb-3" style="max-height: 100vh; overflow-y: auto;" id="info">
+                
+                <!-- Immagine di copertina -->
+                <div class="col text-center">
+                    <img src="https://cdn-icons-png.freepik.com/512/3594/3594991.png" alt="Descrizione dell'immagine" class="img-fluid" style="width: 70%; height: auto;">
+                </div>
+
+                <!-- Inserisci qui le informazioni della playlist -->
+                <h1 id="card-titolo"></h1>
+                <h2 id="nomeCreatore"></h2>
+                <h3 id="card-descrizione"></h3>
+                <h3 id="card-tag"></h3>
+                <h3 id="card-visibilita"></h3>
+
+                <!-- Bottoni per le azioni sulla playlist -->
+                <div class="row">
+                    <div class="col d-flex flex-wrap justify-content-center">
+                        <!-- Bottone per modificare la playlist -->
+                        <a href="modificaPlaylist.html" class="btn btn-success mb-4 me-3" style="display: none;" id="aggiornaPlaylist">Modifica Playlist</a>
+
+                        <!-- Bottone per cancellare la playlist -->
+                        <button class="btn btn-primary mb-4 me-3" onclick="importaPlaylist()" style="display: none;" id="importa">Importa Playlist</button>
+
+                        <!-- Bottone per cancellare la playlist -->
+                        <button class="btn btn-danger mb-4 me-3" onclick="cancellaPlaylist()" style="display: none;" id="cancella">Cancella Playlist</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sezione brani della playlist -->
+            <div class="col-md-8 col-sm-12" style="max-height: 84vh; overflow-y: auto;">
+                <div class="container d-flex justify-content-start">
+                    <div class="card-container" id="element-container-brani">
+                        <!-- Contenuto autogenerato -->
+
+                        <!-- Alert Div: Verrà mostrato solo nel caso in cui la playlist dovesse essere vuota-->
+                        <div class="alert-container"></div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/js/bootstrap.bundle.min.js" integrity="sha384-HwwvtgBNo3bZJJLYd8oVXjrBZt8cqVSpeBNS5n7C8IVInixGAoxmnlMuBnhbgrkm" crossorigin="anonymous"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="javascript/menu.js"></script>
+    <script src="javascript/generazioneToken.js"></script>
+    <script src="javascript/schedaPlaylist.js"></script>
+
+    <script>
+        // Verifica se l'utente è loggato
+        if(loggedUser()){
+            //CODICE PER FAR GENERARE IL TOKEN IN AUTOMATICO QUANDO SCADE
+            var funzioneGiaEseguita = localStorage.getItem("funzioneEseguita");
+            if (funzioneGiaEseguita == 'false') { // Il valore nel local storage è una stringa, non un booleano
+                generaToken();
+            }
+
+            // Gestione dell'utente creatore della playlist
+            verificaCreator().then(creator => {
+                var playlist = new URLSearchParams(window.location.search).get('playlist');
+                getCanzoniPlaylist(playlist);
+
+                // Ottenimento dei riferimenti agli elementi HTML
+                const modificaPlaylistButton = document.getElementById('aggiornaPlaylist');
+                const cancellaPlaylistButton = document.getElementById('cancella');
+                const importaPlaylistButton = document.getElementById('importa');
+
+                // Verifica se l'ID della playlist è presente nella query string
+                if (playlist) {
+                    // Se l'ID della playlist è presente, vuol dire che si tratta di una playlist pubblica
+                    // I bottoni per modificare, importare e cancellare la playlist devono essere mostrati
+                    modificaPlaylistButton.style.display = 'none';
+                    cancellaPlaylistButton.style.display = 'none';
+                            
+                    // Aggiungi l'ID della playlist come parametro al link "modificaPlaylist.html"
+                    const aggiornaPlaylistLink = document.getElementById('aggiornaPlaylist');
+                    if (aggiornaPlaylistLink) {
+                        // Ottieni l'attributo 'href' del link
+                        const linkHref = aggiornaPlaylistLink.getAttribute('href');
+                        // Costruisci un nuovo URL aggiungendo l'ID della playlist come parametro
+                        const newHref = `${linkHref}?playlist=${playlist}`;
+
+                        // Aggiorna l'attributo 'href' con il nuovo URL
+                        aggiornaPlaylistLink.setAttribute('href', newHref);
+                        // Mostra il link solo se hai l'ID della playlist
+                    }
+
+                    // Se l'utente dovesse essere il creatore della playlist non deve poterla importare
+                    if (creator) {
+                        // L'utente loggato essendo il creatore non deve poter visualizzare il bottone importa
+                        importaPlaylistButton.style.display = 'none';
+                                        
+                        // Ma deve poter visualizzare i bottoni per modificare o eliminare la playlist
+                        modificaPlaylistButton.style.display = 'block';
+                        cancellaPlaylistButton.style.display = 'block';
+                    } else {
+                        // L'utente loggato non essendo il creatore deve poter visualizzare il bottone per importare la playlist
+                        importaPlaylistButton.style.display = 'block'; 
+                    }
+                } else {                            
+                    // Se l'ID della playlist non è presente, vuol dire che si tratta di una playlist privata
+                    // I bottoni per modificare, importare e cancellare la playlist devono essere nascosti
+                    modificaPlaylistButton.style.display = 'none';
+                    cancellaPlaylistButton.style.display = 'none';
+                    importaPlaylistButton.style.display = 'none';
+                }
+            });
+
+
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,80 @@
+body {
+    background: url('https://wallpaperaccess.com/full/4114988.png') no-repeat center center fixed;
+    background-size: cover; /* Imposta la dimensione dell'immagine a copertura */
+    background-position: center; /* Imposta la posizione dell'immagine al centro */
+}
+
+.barraRicerca {
+    min-width: 250px !important;
+}
+
+#titolo {
+    font-size: 24px;
+    font: bold;
+    color: white;
+    margin-bottom: 10px;
+}
+
+@media (min-width: 768px) {
+    .max-height-md-200 {
+        max-height: 200px;
+    }
+}
+
+.card-body {
+    display: flex;
+}
+
+.align-items-center {
+    align-items: center;
+}
+
+#brano {
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+}
+
+#artista, #album {
+    border-radius: 0;
+}
+
+#cerca {
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+}
+
+#ricerca-playlist, #ricerca-community {
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+}
+
+
+@media (max-width: 576px) {
+#brano, #artista, #album, #cerca, #ricerca-playlist, #ricerca-community{
+    border-radius: 4px;
+}
+
+.altezza {
+    height: 48px;
+}
+
+.center-button {
+        text-align: center;
+    }
+
+}
+
+.custom-alert {
+    background-color: #f44336; /* Colore rosso */
+    color: #fff; /* Colore del testo bianco */
+    border: 1px solid #f44336; /* Bordo rosso */
+  }
+
+#alert-playlist {
+    display: none;
+}
+
+#alert-community {
+    display: none;
+}
+

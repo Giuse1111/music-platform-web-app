@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scheda Canzone</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-4bw+/aepP/YC94hEpVNVgiZdgIC5+VKNBQNGCHeKRQN+PtmoHDEXuppvnDJzQIu9" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="css/infoSong.css">
+</head>
+
+<body>
+    <!-- Menu -->
+    <div id="menu"></div>
+
+    <div class="container d-flex align-items-center my-3">
+        <div class="card bg-white">
+            <div class="row g-0">
+    
+                <!-- Colonna sinistra che contiene l'immagine della canzone -->
+                <div class="col-md-5 d-flex align-items-center">
+                    <!-- Immagine -->
+                    <div class="img-container p-3 rounded">
+                        <img id="card-img" src="https://picturesofmaidenhead.files.wordpress.com/2019/01/image-not-found.jpg" class="img-fluid rounded" alt="img_canzone">
+                    </div>
+                </div>
+    
+                <!-- Colonna destra che contiene le informazioni della canzone -->
+                <div class="col-md-7">
+                    <div class="card-body">
+                        <!-- Titolo della canzone -->
+                        <h1 id="card-titolo" class="card-title mb-3">Titolo Canzone</h1>
+                        <!-- Artista -->
+                        <h3 id="card-artista" class="card-subtitle mb-3">Artista</h3>
+                        <!-- Album -->
+                        <h4 id="card-album" class="card-subtitle mb-3">Album</h4>
+                        <!-- Genere -->
+                        <h4 id="card-genere" class="card-subtitle mb-3">Genere</h4>
+                        <!-- Data di rilascio -->
+                        <h5 id="card-data" class="card-subtitle mb-3">Data Rilascio</h5>
+    
+                        <!-- Music Player -->
+                        <div class="player-container">
+                            <!-- Controlli del player -->
+                            <div class="d-flex align-items-center justify-content-center">
+                                <!-- Icona per riavvolgere indietro -->
+                                <i id="rewind-icon" class="fas fa-arrow-rotate-left fa-2x me-2"></i>
+
+                                <!-- Icona per riprodurre o mettere in pausa -->
+                                <i id="play-pause-icon" class="fas fa-circle-play fa-3x mx-4"></i>
+
+                                <!-- Icona per avanzare avanti -->
+                                <i id="forward-icon" class="fas fa-arrow-rotate-right fa-2x ms-2"></i>
+                            </div>
+
+                            <!-- Barra di avanzamento del brano -->
+                            <progress value="0" max="" id="progress-bar" class="mt-4"></progress>
+                            
+                            <!-- Durata del brano -->
+                            <div id="song-duration">0:00 / </div>
+                        </div>
+
+    
+                        <!-- Nuova riga per il dropdown e l'icona del cuore -->
+                        <div class="row">
+                            <!-- Dropdown per selezionare una playlist -->
+                            <div class="col-12 col-md-6 d-flex justify-content-center mt-4">
+                                <div>
+                                    <div class="input-group mb-6">
+                                        <!-- Etichetta per il dropdown -->
+                                        <div class="col-12"><label for="playlist">Aggiungi ad una playlist:</label></div>
+
+                                        <!-- Dropdown per le playlist -->
+                                        <select id="playlist" class="custom-select">
+                                            <option value="">Scegli una playlist</option>
+                                        </select>
+            
+                                        <!-- Bottone per aggiungere la canzone alla playlist selezionata -->
+                                        <button onclick="aggiungiCanzone()" id="add" class="btn btn-success"
+                                            style="display: none;">Aggiungi</button>
+                                    </div>
+            
+                                </div>
+                            </div>
+
+                            <!-- Icona del cuore per aggiungere o rimuovere la canzone dai preferiti -->
+                            <div class="col-12 col-md-6 d-flex align-items-center justify-content-center mt-4">
+                                <i id="preferita" class="fa-regular fa-heart fa-2x"></i> 
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/js/bootstrap.bundle.min.js" integrity="sha384-HwwvtgBNo3bZJJLYd8oVXjrBZt8cqVSpeBNS5n7C8IVInixGAoxmnlMuBnhbgrkm" crossorigin="anonymous"></script>
+    <script src="javascript/menu.js"></script>
+    <script src="javascript/generazioneToken.js"></script>
+    <script src="javascript/infoSong.js"></script>
+    <script src="javascript/canzoniPreferite.js"></script>
+
+    <!-- Script per gestire l'aggiunta/rimozione della canzone dai preferiti -->
+    <script>
+        // Verifica se l'utente è loggato
+        if(loggedUser()){
+            //CODICE PER FAR GENERARE IL TOKEN IN AUTOMATICO QUANDO SCADE
+            var funzioneGiaEseguita = localStorage.getItem("funzioneEseguita");
+            if (funzioneGiaEseguita == 'false') { // Il valore nel local storage è una stringa, non un booleano 
+                generaToken();
+            }
+
+            // Aggiunge un listener per l'evento change alla select delle playlist
+            document.getElementById("playlist").addEventListener("change", function () {
+                // Se è stata selezionata una playlist, mostra il pulsante di aggiunta
+                if (this.value !== "") {
+                    document.getElementById("add").style.display = "block";
+                } else {
+                    // Altrimenti, nascondi il pulsante di aggiunta
+                    document.getElementById("add").style.display = "none";
+                }
+            });
+
+            // Mostriamo a quali playlist posso aggiungere la canzone
+            document.addEventListener('DOMContentLoaded', function() {
+                mostraPlaylist();
+            });
+
+            // Gestione del music player (senza traccia)
+            document.addEventListener('DOMContentLoaded', function() {
+                visualizzaBarraTime();
+            });
+
+            // Gestione dell'icona del cuore
+            document.addEventListener('DOMContentLoaded', function () {
+                // Trova l'elemento dell'icona del cuore
+                const heartIcon = document.querySelector('.fa-heart');
+
+                // Aggiunge un listener per l'evento click
+                heartIcon.addEventListener('click', function () {
+                    // Ottiene l'id della canzone dalla query string dell'URL
+                    idCanzone = new URLSearchParams(window.location.search).get('id_canzone')
+
+                    // Cambia la classe dell'icona del cuore al clic
+                    if (heartIcon.classList.contains('fa-regular')) {
+                        heartIcon.classList.remove('fa-regular');
+                        heartIcon.classList.add('fa-solid');
+
+                        // Chiama la funzione che aggiunge la canzone ai preferiti
+                        aggiungiAiPreferiti(idCanzone);
+                    } else {
+                        heartIcon.classList.remove('fa-solid');
+                        heartIcon.classList.add('fa-regular');
+
+                        // Chiama la funzione che rimuove la canzone dai preferiti
+                        rimuoviDaiPreferiti(idCanzone);
+                    }
+                });
+            });
+        }
+</script>
+</body>
+</html>

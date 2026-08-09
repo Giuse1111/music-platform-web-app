@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scheda Community</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-4bw+/aepP/YC94hEpVNVgiZdgIC5+VKNBQNGCHeKRQN+PtmoHDEXuppvnDJzQIu9" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="css/schedaCommunity.css">
+    <link rel="stylesheet" href="css/cardPlaylist.css">
+</head>
+<body>
+    <!-- Menu -->
+    <div id="menu"></div>
+
+    <!-- Sezione per le informazioni della community -->
+    <div class="container mt-4 bg-white rounded mb-4 p-3" id="info">
+        <h1 id="nome">Community </h1>
+        <h3>Username Creatore: <span id="nomeCreatore"></span></h3>
+        <h4>Descrizione: <span id="descrizione"></span></h4>
+        <h5>Tag: <span id="tag"></span></h5>
+        <h5>N° membri: <spande id="nMembri"></spande></h5>
+    </div>
+        
+    <!-- Riga per i bottoni -->
+    <div class="row mt-2 justify-content-center">
+        <!-- Pulsante per entrare nella community -->
+        <div class="col-auto text-center mb-4"> <!-- Utilizzo di col-auto per ridurre la larghezza al minimo necessario -->
+            <button type="button" class="btn btn-success" id="entraCommunity" onclick="entraCommunity()">Entra nella Community</button>
+        </div>
+
+        <!-- Dropdown per aggiungere una playlist -->
+        <div class="col-auto text-center mb-4">
+            <div class="dropdown" id="aggiungiPlaylist">
+                <button class="btn btn-success dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                  Aggiungi una playlist
+                </button>
+                <ul class="dropdown-menu" id="playlistDropdown">
+                    <!-- Gli elementi della playlist verranno aggiunti qui dinamicamente dalla funzione mostraPlaylist -->
+                </ul>
+            </div>
+        </div>
+        
+        <!-- Pulsante per modificare la community -->
+        <div class="col-auto text-center mb-4"> <!-- Utilizzo di col-auto per ridurre la larghezza al minimo necessario -->
+            <a href="modificaCommunity.html" class="btn btn-success" style="display: none;" id="modificaCommunity">Modifica Community</a>
+        </div>
+
+        <!-- Pulsante per abbandonare la community -->
+        <div class="col-auto text-center mb-4"> <!-- Utilizzo di col-auto per ridurre la larghezza al minimo necessario -->
+            <button type="button" class="btn btn-danger" id="abbandonaCommunity" onclick="abbandonaCommunity()">Abbandonda Community</button>
+        </div>
+    </div>
+
+    <!-- Sezione per visualizzare le playlist -->
+    <div class="row mb-4" id="titolo">
+        <h1>Playlist: </h1>
+    </div>
+
+    <div class="container" id="container-playlist">
+        <!-- Container per le playlist -->
+    </div>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/js/bootstrap.bundle.min.js" integrity="sha384-HwwvtgBNo3bZJJLYd8oVXjrBZt8cqVSpeBNS5n7C8IVInixGAoxmnlMuBnhbgrkm" crossorigin="anonymous"></script>
+    <script src="javascript/menu.js"></script>
+    <script src="javascript/generazioneToken.js"></script>
+    <script src="javascript/schedaCommunity.js"></script>
+
+    <script>
+        // Controlla se l'utente è loggato
+        if(loggedUser()){
+            //CODICE PER FAR GENERARE IL TOKEN IN AUTOMATICO QUANDO SCADE
+            var funzioneGiaEseguita = localStorage.getItem("funzioneEseguita");
+            if (funzioneGiaEseguita == 'false') { // Il valore nel local storage è una stringa, non un booleano
+                generaToken();
+            }
+
+            // Ottieni l'ID della community dalla query string
+            var community = new URLSearchParams(window.location.search).get('community');
+
+            // Aggiungi un event listener al bottone per modificare la community
+            document.getElementById("modificaCommunity").addEventListener("click", function() {
+                var communityValue = new URLSearchParams(window.location.search).get('community');
+                var nuovoURL = "modCommunity.html?community=" + encodeURIComponent(communityValue);
+                window.location.href = nuovoURL;
+            });
+
+            // Verifica se l'ID della community è presente nella query string
+            if(community){
+                // Aggiungi l'ID della community come parametro al link "modificaCommunity.html"
+                const aggiornaCommunityLink = document.getElementById('modificaCommunity');
+                
+                if (aggiornaCommunityLink) {
+                    // Ottieni l'attributo 'href' del link
+                    const linkHref = aggiornaCommunityLink.getAttribute('href');
+                            
+                    // Costruisci un nuovo URL aggiungendo l'ID della community come parametro
+                    const newHref = `${linkHref}?community=${community}`;
+
+                    // Aggiorna l'attributo 'href' con il nuovo URL
+                    aggiornaCommunityLink.setAttribute('href', newHref);
+                }
+            }
+
+            // Attendi che il documento HTML sia completamente caricato prima di eseguire il codice
+            document.addEventListener("DOMContentLoaded", function () {
+                // Ottieni i dati della community
+                getCommunityData();
+
+                // Ottenimento dei riferimenti agli elementi HTML
+                const entraCommunityButton = document.getElementById('entraCommunity');
+                const abbandonaCommunityButton = document.getElementById('abbandonaCommunity');
+                const aggiungiPlaylistButton = document.getElementById('aggiungiPlaylist');
+                const modificaCommunityButton = document.getElementById('modificaCommunity');
+
+                // Nascondi i bottoni di azione della community
+                entraCommunityButton.style.display = 'none';
+                abbandonaCommunityButton.style.display = 'none';
+                aggiungiPlaylistButton.style.display = 'none';
+                modificaCommunityButton.style.display = 'none';
+            });
+
+            // Se l'utente dovesse essere il creatore della community non deve poter entrare o uscire dalla community
+            verificaCreator();     
+            
+            // Mostra le playlist della community
+            document.addEventListener('DOMContentLoaded', function() {
+                mostraPlaylist();
+                mostraPlaylistCommunity();
+            });
+        }
+    </script>
+</body>
+</html>
